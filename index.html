@@ -1128,4 +1128,12 @@ S7.TIPNAME = { head: "머리줄", situation: "지금 상황", alert: "변화 띠
 })();
 </script>
 </body>
+   <script>
+(function () {
+  var list = Object.values((window.S7 && S7.IMG) || {}).filter(Boolean);
+  function warm() { list.forEach(function (src) { var im = new Image(); im.decoding = "async"; im.src = src; }); }
+  if (document.readyState === "complete") setTimeout(warm, 300);
+  else window.addEventListener("load", function () { setTimeout(warm, 300); });
+})();
+</script>
 </html>
